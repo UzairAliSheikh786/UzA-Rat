@@ -71,3 +71,7 @@ Use only the fixed demonstration commands listed above, then exit the session.
 ## Author
 
 [Uzair Ali](https://github.com/UzairAliSheikh786)
+
+## Search Keywords
+
+python, client-server, network-programming, sockets, cybersecurity-education, command-and-control-simulation, network-traffic-analysis, blue-team-learning, security-lab, educational-tool
