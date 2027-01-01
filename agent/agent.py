@@ -66,7 +66,7 @@ def receive_packet(sock):
         if not chunk:
             return None
 
-        newline_index = chunk.find(b"\\n")
+        newline_index = chunk.find(b"\n")
         if newline_index >= 0:
             data.extend(chunk[:newline_index])
             if len(data) > MAX_PACKET_SIZE:
