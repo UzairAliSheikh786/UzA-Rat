@@ -28,6 +28,7 @@ SERVER_HOST = "127.0.0.1"
 SERVER_PORT = 9001
 
 BUFFER_SIZE = 4096
+MAX_PACKET_SIZE = 16 * 1024  # Maximum encrypted packet size (bytes)
 
 ENCRYPTION_KEY = b"UzA-Rat-Lab-Key!"
 
@@ -53,27 +54,33 @@ def send_packet(sock, message):
 
 def receive_packet(sock):
     """
-    Receive one encrypted packet and decrypt it.
+    Receive one newline-delimited encrypted packet.
+    Reject input that exceeds MAX_PACKET_SIZE.
     """
 
-    data = b""
+    data = bytearray()
 
-    while b"\n" not in data:
-
+    while True:
         chunk = sock.recv(BUFFER_SIZE)
 
         if not chunk:
             return None
 
-        data += chunk
+        newline_index = chunk.find(b"\n")
+        if newline_index >= 0:
+            data.extend(chunk[:newline_index])
+            if len(data) > MAX_PACKET_SIZE:
+                return None
+            break
 
-    encrypted, _, _ = data.partition(b"\n")
+        data.extend(chunk)
+        if len(data) > MAX_PACKET_SIZE:
+            return None
 
     return decrypt_message(
-        encrypted,
+        bytes(data),
         ENCRYPTION_KEY
     )
-
 
 # ============================================================
 # Command Handler
