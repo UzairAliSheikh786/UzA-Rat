@@ -74,4 +74,4 @@ Use only the fixed demonstration commands listed above, then exit the session.
 
 ## Search Keywords
 
-python, client-server, network-programming, sockets, cybersecurity-education, command-and-control-simulation, network-traffic-analysis, blue-team-learning, security-lab, educational-tool
+python, python-sockets, client-server, network-programming, command-and-control-simulator, c2-simulator, cybersecurity-lab, educational-security-tool, network-traffic-analysis, wireshark, protocol-analysis, socket-programming, tcp-communication, client-server-architecture, controlled-lab, security-research, defensive-security, malware-analysis-learning, network-security, python-project, modular-python, xor-obfuscation, secure-coding-awareness, lab-environment, authorized-testing, cybersecurity-education, communication-protocols, debugging, software-engineering, ethical-hacking-lab
